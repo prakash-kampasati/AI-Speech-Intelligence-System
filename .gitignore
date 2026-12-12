@@ -1,0 +1,53 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+venv/
+env/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Frontend
+node_modules/
+dist/
+.vite/
+
+# Models - upload/download separately
+*.onnx
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Database and backups
+*.sql
+*.sqlite
+*.db
+*.dump
+
+# Audio uploads and temporary files
+uploads/
+temp/
+tmp/
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.ogg
+
+# Logs
+*.log
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Experimental source repository
+indictrans-source-test/
