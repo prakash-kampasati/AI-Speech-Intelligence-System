@@ -30,7 +30,7 @@ LANGUAGES = {
 # This can be overridden through the environment variable.
 GEMINI_TRANSLATION_MODEL = os.getenv(
     "GEMINI_TRANSLATION_MODEL",
-    "gemini-3.5-flash-lite"
+    "gemini-3.1-flash-lite"
 ).strip()
 
 
