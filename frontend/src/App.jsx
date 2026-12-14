@@ -854,9 +854,6 @@ function App() {
           {/* HEADER */}
           <header className="z-10 flex shrink-0 items-center justify-between gap-3 border-b border-slate-800 bg-slate-900/70 px-5 py-4 md:px-8">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-400 ring-1 ring-cyan-400/30">
-                <Icon type="mic" size={25} />
-              </div>
               <div className="min-w-0">
                 <h1 className="text-xl font-extrabold tracking-tight text-white md:text-2xl">
                   AI Speech System
@@ -901,7 +898,7 @@ function App() {
                       {/* TOP BADGES */}
                       <div className="mb-4 flex items-center justify-between gap-3">
                         <span className="rounded-full border border-emerald-400/25 bg-emerald-400/[0.07] px-3 py-1 text-[10px] font-bold tracking-[1.5px] text-emerald-300">
-                          â— AI SYSTEM ACTIVE
+                          AI SYSTEM ACTIVE
                         </span>
 
                         <span className="rounded-full border border-cyan-400/15 bg-cyan-400/[0.04] px-3 py-1 text-[10px] font-semibold tracking-[1.5px] text-cyan-300/80">
@@ -944,20 +941,20 @@ function App() {
                                 onClick={() => setActiveModule("stt")}
                                 className="cursor-pointer rounded-lg border border-blue-400/25 bg-blue-400/[0.07] px-2.5 py-1.5 text-xs font-semibold text-blue-200 transition hover:border-blue-400/60 hover:bg-blue-400/20 hover:text-white"
                               >
-                                ðŸŽ™ Speech Recognition
+                                Speech Recognition
                               </button>
 
                               <button
                                 className="cursor-pointer rounded-lg border border-purple-400/25 bg-purple-400/[0.07] px-2.5 py-1.5 text-xs font-semibold text-purple-200 transition hover:border-purple-400/60 hover:bg-purple-400/20 hover:text-white"
                               >
-                                ðŸŒ Language Translation
+                                Language Translation
                               </button>
 
                               <button
                                 onClick={() => setActiveModule("tts")}
                                 className="cursor-pointer rounded-lg border border-emerald-400/25 bg-emerald-400/[0.07] px-2.5 py-1.5 text-xs font-semibold text-emerald-200 transition hover:border-emerald-400/60 hover:bg-emerald-400/20 hover:text-white"
                               >
-                                ðŸ”Š Speech Generation
+                                Speech Generation
                               </button>
 
                             </div>
@@ -981,9 +978,6 @@ function App() {
                 <div className="grid gap-4 lg:grid-cols-2">
                   {/* STT CARD */}
                   <div className="rounded-2xl border-2 border-blue-500/70 bg-slate-900 p-5 shadow-lg shadow-blue-950/30 transition hover:border-blue-400">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-500/40 bg-blue-500/15 text-blue-400">
-                      <Icon type="mic" size={26} />
-                    </div>
                     <h3 className="mt-3 text-2xl font-extrabold">
                       Speech to Text
                     </h3>
@@ -996,15 +990,12 @@ function App() {
                       onClick={() => setActiveModule("stt")}
                       className="mt-4 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-bold transition hover:bg-blue-500"
                     >
-                      Open Speech to Text â†’
+                      Open Speech to Text
                     </button>
                   </div>
 
                   {/* TTS CARD */}
                   <div className="rounded-2xl border-2 border-emerald-500/70 bg-slate-900 p-5 shadow-lg shadow-emerald-950/30 transition hover:border-emerald-400">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-emerald-500/40 bg-emerald-500/15 text-emerald-400">
-                      <Icon type="volume" size={26} />
-                    </div>
                     <h3 className="mt-3 text-2xl font-extrabold">
                       Text to Speech
                     </h3>
@@ -1017,7 +1008,7 @@ function App() {
                       onClick={() => setActiveModule("tts")}
                       className="mt-4 rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-bold transition hover:bg-emerald-500"
                     >
-                      Open Text to Speech â†’
+                      Open Text to Speech
                     </button>
                   </div>
                 </div>
@@ -1080,12 +1071,12 @@ function App() {
                       htmlFor="audio-upload"
                       className="mt-6 flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-blue-500/50 bg-slate-800/50 p-8 text-center hover:border-blue-400"
                     >
-                      <span className="text-4xl">ðŸ“</span>
+                      <span className="text-4xl">Select audio file</span>
                       <span className="mt-4 text-sm font-bold text-blue-400">
                         Choose audio file
                       </span>
                       <span className="mt-2 text-xs text-slate-400">
-                        MP3, WAV, M4A, AAC or OGG Â· Maximum 25 MB
+                        MP3, WAV, M4A, AAC or OGG | Maximum 25 MB
                       </span>
                       <input
                         id="audio-upload"
@@ -1198,7 +1189,7 @@ function App() {
                           Detected Language
                         </p>
                         <p className="mt-2 text-lg font-semibold text-blue-400">
-                          {sttResult.detected_language?.toUpperCase() || "â€”"}
+                          {sttResult.detected_language?.toUpperCase() || "—"}
                         </p>
                       </div>
 
@@ -1211,7 +1202,7 @@ function App() {
                             ? `${(
                                 sttResult.language_probability * 100
                               ).toFixed(2)}%`
-                            : "â€”"}
+                            : "—"}
                         </p>
                       </div>
                     </div>
@@ -1297,7 +1288,7 @@ function App() {
                         </p>
                         <p className="mt-2 text-sm font-medium text-blue-300">
                           {sttResult.translation_route
-                            .join(" â†’ ")
+                            .join(" > ")
                             .toUpperCase()}
                         </p>
                       </div>
@@ -1309,7 +1300,7 @@ function App() {
                   </>
                 ) : (
                   <div className="flex min-h-[520px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-700 bg-slate-950/50 px-6 py-12 text-center">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-500/10 text-3xl">ðŸ“</div>
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-500/10 text-3xl">TRANSCRIPTION RESULT</div>
                     <h3 className="mt-5 text-xl font-bold text-slate-200">Transcription Workspace</h3>
                     <p className="mt-2 max-w-sm text-sm leading-6 text-slate-400">Your detected language, original transcription, and translated text will appear here after you upload and process an audio file.</p>
                   </div>
@@ -1403,7 +1394,7 @@ function App() {
                               : "border-slate-700 bg-slate-800 text-slate-300 hover:border-emerald-500/50"
                           }`}
                         >
-                          <span className="block text-2xl">ðŸ‘©</span>
+                          <span className="block text-2xl">Female Voice</span>
                           <span className="mt-2 block">Female Voice</span>
                           {ttsGender === "female" && (
                             <span className="mt-1 block text-xs text-emerald-400">Selected</span>
@@ -1423,7 +1414,7 @@ function App() {
                               : "border-slate-700 bg-slate-800 text-slate-300 hover:border-emerald-500/50"
                           }`}
                         >
-                          <span className="block text-2xl">ðŸ‘¨</span>
+                          <span className="block text-2xl">Male Voice</span>
                           <span className="mt-2 block">Male Voice</span>
                           {ttsGender === "male" && (
                             <span className="mt-1 block text-xs text-emerald-400">Selected</span>
@@ -1444,7 +1435,7 @@ function App() {
                       disabled={!ttsText.trim() || ttsLoading}
                       className="mt-6 w-full rounded-lg bg-emerald-600 px-5 py-3 font-bold hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                      {ttsLoading ? "Generating Speech..." : "ðŸ”Š Generate Speech"}
+                      {ttsLoading ? "Generating Speech..." : "Generate Speech"}
                     </button>
                   </div>
 
@@ -1452,7 +1443,7 @@ function App() {
                   <div className="min-w-0 rounded-2xl border-2 border-emerald-500/50 bg-slate-900 p-6 md:p-8">
                     {ttsAudioUrl ? (
                       <div className="flex min-h-[520px] flex-col justify-center">
-                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/10 text-3xl">ðŸ”Š</div>
+                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/10 text-3xl"></div>
                         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                           <h3 className="text-xl font-bold text-emerald-400">
                             Speech Generated Successfully!
@@ -1488,12 +1479,12 @@ function App() {
                           download={`generated-speech-${ttsLanguage}-${ttsGender}.mp3`}
                           className="mt-5 inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold hover:bg-blue-500"
                         >
-                          â¬‡ Download MP3 Audio
+                          Download MP3 Audio
                         </a>
                       </div>
                     ) : ttsLoading ? (
                       <div className="flex min-h-[520px] flex-col items-center justify-center rounded-xl border border-dashed border-emerald-500/30 bg-slate-950/50 px-6 py-12 text-center">
-                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/10 text-3xl">ðŸ”Š</div>
+                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/10 text-3xl"></div>
                         <h3 className="mt-5 text-xl font-bold text-emerald-300">Generating Your Speech</h3>
                         <p className="mt-2 max-w-sm text-sm leading-6 text-slate-400">Please wait while Microsoft Edge Neural Voices converts your text into audio.</p>
                         <div className="mt-5 h-1.5 w-48 overflow-hidden rounded-full bg-slate-700">
@@ -1502,13 +1493,13 @@ function App() {
                       </div>
                     ) : ttsError ? (
                       <div className="flex min-h-[520px] flex-col items-center justify-center rounded-xl border border-red-500/30 bg-red-500/5 px-6 py-12 text-center">
-                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-red-500/10 text-3xl">âš ï¸</div>
+                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-red-500/10 text-3xl">Error</div>
                         <h3 className="mt-5 text-xl font-bold text-red-400">Speech Generation Failed</h3>
                         <p className="mt-3 max-w-md text-sm leading-7 text-red-300">{ttsError}</p>
                       </div>
                     ) : (
                       <div className="flex min-h-[520px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-700 bg-slate-950/50 px-6 py-12 text-center">
-                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/10 text-3xl">ðŸŽ§</div>
+                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/10 text-3xl">AUDIO READY</div>
                         <h3 className="mt-5 text-xl font-bold text-slate-200">Audio Workspace</h3>
                         <p className="mt-2 max-w-sm text-sm leading-6 text-slate-400">Your generated speech, audio player, selected language, and MP3 download will appear here after you generate speech.</p>
                       </div>
@@ -1538,7 +1529,7 @@ function App() {
         disabled={historyLoading}
         className="rounded-lg border border-slate-700 px-5 py-2.5 text-sm font-semibold hover:bg-slate-800 disabled:opacity-50"
       >
-        {historyLoading ? "Refreshing..." : "â†» Refresh"}
+        {historyLoading ? "Refreshing..." : "Refresh"}
       </button>
     </div>
 
@@ -1590,7 +1581,7 @@ function App() {
             onChange={(event) =>
               setHistorySearch(event.target.value)
             }
-            placeholder="âŒ•  Search history..."
+            placeholder="Search history..."
             className="min-w-0 rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-sm outline-none focus:border-cyan-500"
           />
 
@@ -1660,7 +1651,7 @@ function App() {
               {filteredHistory.length === 0 ? (
                 <tr>
                   <td colSpan="6" className="px-5 py-14 text-center">
-                    <div className="text-4xl">ðŸ“œ</div>
+                    <div className="text-4xl">No history records</div>
                     <p className="mt-3 font-semibold">
                       No History Found
                     </p>
@@ -1836,7 +1827,7 @@ function App() {
               onClick={() => setSelectedHistoryItem(null)}
               className="rounded-lg px-3 py-2 text-xl text-slate-400 hover:bg-slate-800"
             >
-              âœ•
+              Success
             </button>
           </div>
 
@@ -1859,16 +1850,16 @@ function App() {
               [
                 "Source Language",
                 selectedHistoryItem.source_language?.toUpperCase() ||
-                  "â€”",
+                  "—",
               ],
               [
                 "Target Language",
                 selectedHistoryItem.target_language?.toUpperCase() ||
-                  "â€”",
+                  "—",
               ],
               [
                 "Audio Filename",
-                selectedHistoryItem.audio_filename || "â€”",
+                selectedHistoryItem.audio_filename || "—",
               ],
               [
                 "Created At",
@@ -2234,7 +2225,7 @@ function App() {
                       ],
                       [
                         "User ID",
-                        accountData?.id ?? session.id ?? "â€”",
+                        accountData?.id ?? session.id ?? "—",
                       ],
                       [
                         "Full Name",
