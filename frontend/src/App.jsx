@@ -1,15 +1,19 @@
 ﻿import { useState, useEffect } from "react";
 
+const API_BASE_URL = import.meta.env.PROD
+  ? "https://ai-speech-intelligence-backend.onrender.com"
+  : "";
+
 const API = {
-  login: "/api/auth/login",
-  register: "/api/auth/register",
-  me: "/api/auth/me",
-  profile: "/api/profile",
-  settings: "/api/settings",
-  account: "/api/account",
-  history: "/api/history",
-  stt: "/api/stt/transcribe",
-  tts: "/api/tts/generate",
+  login: `${API_BASE_URL}/api/auth/login`,
+  register: `${API_BASE_URL}/api/auth/register`,
+  me: `${API_BASE_URL}/api/auth/me`,
+  profile: `${API_BASE_URL}/api/profile`,
+  settings: `${API_BASE_URL}/api/settings`,
+  account: `${API_BASE_URL}/api/account`,
+  history: `${API_BASE_URL}/api/history`,
+  stt: `${API_BASE_URL}/api/stt/transcribe`,
+  tts: `${API_BASE_URL}/api/tts/generate`,
 };
 
 async function apiRequest(url, token, options = {}) {
