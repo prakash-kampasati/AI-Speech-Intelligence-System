@@ -1,4 +1,5 @@
 
+import os
 import tempfile
 import re
 from pathlib import Path
@@ -24,6 +25,8 @@ from auth import (
 )
 
 from stt import transcribe_audio
+from gemini_stt import transcribe_audio_gemini
+
 from translation import translate_text
 from tts_routes import router as tts_router
 
@@ -56,6 +59,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 # --------------------------------------------------
 # 3. REQUEST MODELS
 # --------------------------------------------------
@@ -80,8 +84,18 @@ class ProfileUpdateRequest(BaseModel):
 
 
 class SettingsUpdateRequest(BaseModel):
-    default_translation_language: str | None = Field(default=None, min_length=2, max_length=10)
-    preferred_tts_language: str | None = Field(default=None, min_length=2, max_length=10)
+    default_translation_language: str | None = Field(
+        default=None,
+        min_length=2,
+        max_length=10
+    )
+
+    preferred_tts_language: str | None = Field(
+        default=None,
+        min_length=2,
+        max_length=10
+    )
+
     theme: str | None = None
 
 
@@ -148,13 +162,13 @@ def register(data: RegisterRequest):
                 detail="Passwords do not match."
             )
 
-        # Hash password before database storage.
-        hashed_password = password_hasher.hash(data.password)
+        hashed_password = password_hasher.hash(
+            data.password
+        )
 
         db = get_db_connection()
         cursor = db.cursor()
 
-        # Insert new user.
         cursor.execute(
             """
             INSERT INTO users (
@@ -175,7 +189,6 @@ def register(data: RegisterRequest):
 
         new_user_id = cursor.lastrowid
 
-        # Create independent default settings.
         cursor.execute(
             """
             INSERT INTO user_settings (user_id)
@@ -197,8 +210,10 @@ def register(data: RegisterRequest):
         }
 
     except HTTPException:
+
         if db:
             db.rollback()
+
         raise
 
     except Exception as error:
@@ -239,6 +254,7 @@ def login(data: LoginRequest):
     cursor = None
 
     try:
+
         db = get_db_connection()
         cursor = db.cursor(dictionary=True)
 
@@ -318,6 +334,7 @@ def get_account(current_user: dict = Depends(get_current_user)):
     cursor = None
 
     try:
+
         db = get_db_connection()
         cursor = db.cursor(dictionary=True)
 
@@ -345,6 +362,7 @@ def get_account(current_user: dict = Depends(get_current_user)):
             )
 
         for field in ["created_at", "updated_at"]:
+
             if account[field]:
                 account[field] = account[field].isoformat(sep=" ")
 
@@ -373,6 +391,7 @@ def get_profile(current_user: dict = Depends(get_current_user)):
     cursor = None
 
     try:
+
         db = get_db_connection()
         cursor = db.cursor(dictionary=True)
 
@@ -417,6 +436,7 @@ def update_profile(
     cursor = None
 
     try:
+
         updates = data.model_dump(exclude_unset=True)
 
         if not updates:
@@ -450,6 +470,7 @@ def update_profile(
         full_name = existing["full_name"]
 
         if "username" in updates:
+
             username = (updates["username"] or "").strip()
 
             if not username:
@@ -459,6 +480,7 @@ def update_profile(
                 )
 
         if "email" in updates:
+
             email = (updates["email"] or "").strip() or None
 
             if email and (
@@ -471,7 +493,10 @@ def update_profile(
                 )
 
         if "full_name" in updates:
-            full_name = (updates["full_name"] or "").strip() or None
+
+            full_name = (
+                (updates["full_name"] or "").strip() or None
+            )
 
         cursor.execute(
             """
@@ -502,8 +527,10 @@ def update_profile(
         }
 
     except HTTPException:
+
         if db:
             db.rollback()
+
         raise
 
     except Exception as error:
@@ -559,10 +586,15 @@ def get_settings(current_user: dict = Depends(get_current_user)):
     cursor = None
 
     try:
+
         db = get_db_connection()
         cursor = db.cursor(dictionary=True)
 
-        ensure_user_settings(cursor, current_user["id"])
+        ensure_user_settings(
+            cursor,
+            current_user["id"]
+        )
+
         db.commit()
 
         cursor.execute(
@@ -581,7 +613,10 @@ def get_settings(current_user: dict = Depends(get_current_user)):
         settings = cursor.fetchone()
 
         if settings and settings["updated_at"]:
-            settings["updated_at"] = settings["updated_at"].isoformat(sep=" ")
+
+            settings["updated_at"] = (
+                settings["updated_at"].isoformat(sep=" ")
+            )
 
         return {
             "message": "Settings retrieved successfully",
@@ -611,6 +646,7 @@ def update_settings(
     cursor = None
 
     try:
+
         updates = data.model_dump(exclude_unset=True)
 
         if not updates:
@@ -620,7 +656,12 @@ def update_settings(
             )
 
         if "theme" in updates:
-            if updates["theme"] not in ["light", "dark", "system"]:
+
+            if updates["theme"] not in [
+                "light",
+                "dark",
+                "system"
+            ]:
                 raise HTTPException(
                     status_code=400,
                     detail="Theme must be light, dark or system."
@@ -630,7 +671,9 @@ def update_settings(
             "default_translation_language",
             "preferred_tts_language"
         ]:
+
             if field in updates:
+
                 value = updates[field]
 
                 if not value or not value.strip():
@@ -642,7 +685,11 @@ def update_settings(
         db = get_db_connection()
         cursor = db.cursor(dictionary=True)
 
-        ensure_user_settings(cursor, current_user["id"])
+        ensure_user_settings(
+            cursor,
+            current_user["id"]
+        )
+
         db.commit()
 
         cursor.execute(
@@ -659,16 +706,21 @@ def update_settings(
 
         existing = cursor.fetchone()
 
-        translation_language = existing["default_translation_language"]
+        translation_language = (
+            existing["default_translation_language"]
+        )
+
         tts_language = existing["preferred_tts_language"]
         theme = existing["theme"]
 
         if "default_translation_language" in updates:
+
             translation_language = updates[
                 "default_translation_language"
             ].strip()
 
         if "preferred_tts_language" in updates:
+
             tts_language = updates[
                 "preferred_tts_language"
             ].strip()
@@ -704,8 +756,10 @@ def update_settings(
         }
 
     except HTTPException:
+
         if db:
             db.rollback()
+
         raise
 
     except Exception as error:
@@ -752,7 +806,9 @@ def upload_and_transcribe(
     current_user: dict = Depends(get_current_user)
 ):
 
-    extension = Path(audio_file.filename or "").suffix.lower()
+    extension = Path(
+        audio_file.filename or ""
+    ).suffix.lower()
 
     if extension not in SUPPORTED_AUDIO_FORMATS:
         raise HTTPException(
@@ -760,7 +816,9 @@ def upload_and_transcribe(
             detail="Unsupported audio format. Use MP3, WAV, M4A, AAC or OGG."
         )
 
-    audio_content = audio_file.file.read(MAX_AUDIO_SIZE + 1)
+    audio_content = audio_file.file.read(
+        MAX_AUDIO_SIZE + 1
+    )
 
     if not audio_content:
         raise HTTPException(
@@ -786,19 +844,55 @@ def upload_and_transcribe(
             temporary_file.write(audio_content)
             temporary_path = Path(temporary_file.name)
 
-        result = transcribe_audio(
-            temporary_path,
-            source_language=source_language
+        # --------------------------------------------------
+        # SELECT STT PROVIDER
+        # --------------------------------------------------
+
+        stt_provider = os.getenv(
+            "STT_PROVIDER",
+            "local"
+        ).lower().strip()
+
+        if stt_provider == "gemini":
+
+            result = transcribe_audio_gemini(
+                temporary_path,
+                source_language=source_language
+            )
+
+        elif stt_provider == "local":
+
+            result = transcribe_audio(
+                temporary_path,
+                source_language=source_language
+            )
+
+        else:
+
+            raise RuntimeError(
+                "Invalid STT_PROVIDER. Use local or gemini."
+            )
+
+        original_text = (
+            result.get("transcription") or ""
+        ).strip()
+
+        detected_language = result.get(
+            "detected_language",
+            "auto"
         )
 
-        original_text = result["transcription"].strip()
+        # --------------------------------------------------
+        # TRANSLATION
+        # --------------------------------------------------
 
         if original_text:
 
             try:
+
                 translation_result = translate_text(
                     text=original_text,
-                    source_language=result["detected_language"],
+                    source_language=detected_language,
                     target_language=target_language
                 )
 
@@ -806,7 +900,7 @@ def upload_and_transcribe(
 
                 translation_result = {
                     "translated_text": "",
-                    "source_language": result["detected_language"],
+                    "source_language": detected_language,
                     "target_language": target_language,
                     "translation_route": [],
                     "translation_required": True,
@@ -819,16 +913,21 @@ def upload_and_transcribe(
 
             translation_result = {
                 "translated_text": "",
-                "source_language": result["detected_language"],
+                "source_language": detected_language,
                 "target_language": target_language,
                 "translation_route": [],
                 "translation_required": False
             }
 
+        # --------------------------------------------------
+        # SAVE SPEECH HISTORY
+        # --------------------------------------------------
+
         db = None
         cursor = None
 
         try:
+
             db = get_db_connection()
             cursor = db.cursor()
 
@@ -850,9 +949,11 @@ def upload_and_transcribe(
                     "STT",
                     original_text,
                     translation_result["translated_text"],
-                    result["detected_language"],
+                    detected_language,
                     target_language,
-                    Path(audio_file.filename or "audio").name
+                    Path(
+                        audio_file.filename or "audio"
+                    ).name
                 )
             )
 
@@ -863,7 +964,9 @@ def upload_and_transcribe(
             if db:
                 db.rollback()
 
-            print(f"STT history saving error: {error}")
+            print(
+                f"STT history saving error: {error}"
+            )
 
         finally:
 
@@ -873,21 +976,56 @@ def upload_and_transcribe(
             if db and db.is_connected():
                 db.close()
 
+        # --------------------------------------------------
+        # RESPONSE
+        # --------------------------------------------------
+
         return {
             "message": "Speech transcription completed successfully",
-            "filename": Path(audio_file.filename or "audio").name,
-            "detected_language": result["detected_language"],
-            "language_probability": result["language_probability"],
+
+            "filename": Path(
+                audio_file.filename or "audio"
+            ).name,
+
+            "detected_language": detected_language,
+
+            "language_probability": result.get(
+                "language_probability"
+            ),
+
             "transcription": original_text,
-            "translated_text": translation_result["translated_text"],
-            "target_language": translation_result["target_language"],
-            "translation_route": translation_result["translation_route"],
-            "translation_required": translation_result["translation_required"],
-            "translation_error": translation_result.get("translation_error"),
+
+            "translated_text": translation_result[
+                "translated_text"
+            ],
+
+            "target_language": translation_result[
+                "target_language"
+            ],
+
+            "translation_route": translation_result[
+                "translation_route"
+            ],
+
+            "translation_required": translation_result[
+                "translation_required"
+            ],
+
+            "translation_error": translation_result.get(
+                "translation_error"
+            ),
+
             "stt_model": result.get("stt_model"),
-            "language_detection_model": result.get("language_detection_model"),
-            "segments": result["segments"]
+
+            "language_detection_model": result.get(
+                "language_detection_model"
+            ),
+
+            "segments": result.get("segments", [])
         }
+
+    except HTTPException:
+        raise
 
     except (ValueError, FileNotFoundError) as error:
 
@@ -898,7 +1036,9 @@ def upload_and_transcribe(
 
     except Exception as error:
 
-        print(f"Speech transcription error: {error}")
+        print(
+            f"Speech transcription error: {error}"
+        )
 
         raise HTTPException(
             status_code=500,
@@ -928,6 +1068,7 @@ def get_speech_history(
     cursor = None
 
     try:
+
         db = get_db_connection()
         cursor = db.cursor(dictionary=True)
 
@@ -961,6 +1102,7 @@ def get_speech_history(
         params = [current_user["id"]]
 
         if activity_type != "ALL":
+
             query += " AND activity_type = %s"
             params.append(activity_type)
 
@@ -984,13 +1126,17 @@ def get_speech_history(
 
         query += " ORDER BY created_at DESC, id DESC"
 
-        cursor.execute(query, tuple(params))
+        cursor.execute(
+            query,
+            tuple(params)
+        )
 
         records = cursor.fetchall()
 
         for record in records:
 
             if record["created_at"]:
+
                 record["created_at"] = (
                     record["created_at"].isoformat(sep=" ")
                 )

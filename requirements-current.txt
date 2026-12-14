@@ -63,3 +63,4 @@ uvicorn==0.54.0
 mysql-connector-python==9.5.0
 deep-translator
 edge-tts
+google-genai==2.34.0
