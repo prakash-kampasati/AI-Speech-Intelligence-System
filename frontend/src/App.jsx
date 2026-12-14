@@ -725,6 +725,18 @@ function App() {
           <rect x="14" y="14" width="7" height="7" rx="1" />
         </>
       ),
+      upload: (
+        <>
+          <path d="M12 16V4m-5 5 5-5 5 5" />
+          <path d="M4 16v4h16v-4" />
+        </>
+      ),
+      fileText: (
+        <>
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <path d="M14 2v6h6M8 13h8M8 17h8" />
+        </>
+      ),
       mic: (
         <>
           <rect x="9" y="2" width="6" height="13" rx="3" />
@@ -1071,7 +1083,9 @@ function App() {
                       htmlFor="audio-upload"
                       className="mt-6 flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-blue-500/50 bg-slate-800/50 p-8 text-center hover:border-blue-400"
                     >
-                      <span className="text-4xl">Select audio file</span>
+                      <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
+                        <Icon type="upload" size={30} />
+                      </span>
                       <span className="mt-4 text-sm font-bold text-blue-400">
                         Choose audio file
                       </span>
@@ -1300,7 +1314,9 @@ function App() {
                   </>
                 ) : (
                   <div className="flex min-h-[520px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-700 bg-slate-950/50 px-6 py-12 text-center">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-500/10 text-3xl">TRANSCRIPTION RESULT</div>
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-500/10 text-blue-400">
+                      <Icon type="fileText" size={32} />
+                    </div>
                     <h3 className="mt-5 text-xl font-bold text-slate-200">Transcription Workspace</h3>
                     <p className="mt-2 max-w-sm text-sm leading-6 text-slate-400">Your detected language, original transcription, and translated text will appear here after you upload and process an audio file.</p>
                   </div>
@@ -1394,8 +1410,8 @@ function App() {
                               : "border-slate-700 bg-slate-800 text-slate-300 hover:border-emerald-500/50"
                           }`}
                         >
-                          <span className="block text-2xl">Female Voice</span>
-                          <span className="mt-2 block">Female Voice</span>
+                          <span className="mb-2 flex justify-center text-pink-300"><Icon type="user" size={28} /></span>
+                          <span className="block">Female Voice</span>
                           {ttsGender === "female" && (
                             <span className="mt-1 block text-xs text-emerald-400">Selected</span>
                           )}
@@ -1414,8 +1430,8 @@ function App() {
                               : "border-slate-700 bg-slate-800 text-slate-300 hover:border-emerald-500/50"
                           }`}
                         >
-                          <span className="block text-2xl">Male Voice</span>
-                          <span className="mt-2 block">Male Voice</span>
+                          <span className="mb-2 flex justify-center text-blue-300"><Icon type="user" size={28} /></span>
+                          <span className="block">Male Voice</span>
                           {ttsGender === "male" && (
                             <span className="mt-1 block text-xs text-emerald-400">Selected</span>
                           )}
@@ -1443,7 +1459,9 @@ function App() {
                   <div className="min-w-0 rounded-2xl border-2 border-emerald-500/50 bg-slate-900 p-6 md:p-8">
                     {ttsAudioUrl ? (
                       <div className="flex min-h-[520px] flex-col justify-center">
-                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/10 text-3xl"></div>
+                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-400">
+                          <Icon type="volume" size={32} />
+                        </div>
                         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                           <h3 className="text-xl font-bold text-emerald-400">
                             Speech Generated Successfully!
@@ -1484,7 +1502,9 @@ function App() {
                       </div>
                     ) : ttsLoading ? (
                       <div className="flex min-h-[520px] flex-col items-center justify-center rounded-xl border border-dashed border-emerald-500/30 bg-slate-950/50 px-6 py-12 text-center">
-                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/10 text-3xl"></div>
+                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-400">
+                          <Icon type="volume" size={32} />
+                        </div>
                         <h3 className="mt-5 text-xl font-bold text-emerald-300">Generating Your Speech</h3>
                         <p className="mt-2 max-w-sm text-sm leading-6 text-slate-400">Please wait while Microsoft Edge Neural Voices converts your text into audio.</p>
                         <div className="mt-5 h-1.5 w-48 overflow-hidden rounded-full bg-slate-700">
@@ -1493,13 +1513,17 @@ function App() {
                       </div>
                     ) : ttsError ? (
                       <div className="flex min-h-[520px] flex-col items-center justify-center rounded-xl border border-red-500/30 bg-red-500/5 px-6 py-12 text-center">
-                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-red-500/10 text-3xl">Error</div>
+                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-red-500/10 text-red-400">
+                          <Icon type="fileText" size={32} />
+                        </div>
                         <h3 className="mt-5 text-xl font-bold text-red-400">Speech Generation Failed</h3>
                         <p className="mt-3 max-w-md text-sm leading-7 text-red-300">{ttsError}</p>
                       </div>
                     ) : (
                       <div className="flex min-h-[520px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-700 bg-slate-950/50 px-6 py-12 text-center">
-                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/10 text-3xl">AUDIO READY</div>
+                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-400">
+                          <Icon type="volume" size={32} />
+                        </div>
                         <h3 className="mt-5 text-xl font-bold text-slate-200">Audio Workspace</h3>
                         <p className="mt-2 max-w-sm text-sm leading-6 text-slate-400">Your generated speech, audio player, selected language, and MP3 download will appear here after you generate speech.</p>
                       </div>
