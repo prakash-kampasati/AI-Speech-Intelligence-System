@@ -47,13 +47,14 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "http://127.0.0.1:5173"
+        "http://127.0.0.1:5173",
+        "https://ai-speech-intelligence-system-eta.vercel.app",
+        "https://ai-speech-intelligence-system-git-main-prakash-kampasati.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 
 # --------------------------------------------------
 # 3. REQUEST MODELS
