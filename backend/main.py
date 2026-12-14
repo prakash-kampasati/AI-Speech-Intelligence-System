@@ -898,20 +898,16 @@ def upload_and_transcribe(
 
             except (ValueError, HTTPException) as error:
 
+                print(
+                    f"TRANSLATION ERROR | "
+                    f"Provider: MyMemory | "
+                    f"Source: {detected_language} | "
+                    f"Target: {target_language} | "
+                    f"Error: {error}",
+                    flush=True
+                )
+
                 translation_result = {
-                    "translated_text": "",
-                    "source_language": detected_language,
-                    "target_language": target_language,
-                    "translation_route": [],
-                    "translation_required": True,
-                    "translation_error": str(
-                        getattr(error, "detail", error)
-                    )
-                }
-
-        else:
-
-            translation_result = {
                 "translated_text": "",
                 "source_language": detected_language,
                 "target_language": target_language,
