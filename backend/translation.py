@@ -30,7 +30,7 @@ LANGUAGES = {
 # This can be overridden through the environment variable.
 GEMINI_TRANSLATION_MODEL = os.getenv(
     "GEMINI_TRANSLATION_MODEL",
-    "gemini-3.8-flash"
+    "gemini-3.5-flash-lite"
 ).strip()
 
 
@@ -165,10 +165,17 @@ TEXT TO TRANSLATE:
         raise
 
     except Exception as error:
+        print(
+            f"GEMINI TRANSLATION FAILURE | "
+            f"Model: {GEMINI_TRANSLATION_MODEL} | "
+            f"Error type: {type(error).__name__} | "
+            f"Details: {error}",
+            flush=True
+        )
+
         raise TranslationServiceError(
             "Gemini translation request failed "
-            f"({type(error).__name__}). "
-            "Check API availability, model access and usage limits."
+            f"({type(error).__name__}): {error}"
         ) from error
 
 

@@ -162,9 +162,7 @@ def register(data: RegisterRequest):
                 detail="Passwords do not match."
             )
 
-        hashed_password = password_hasher.hash(
-            data.password
-        )
+        hashed_password = password_hasher.hash(data.password)
 
         db = get_db_connection()
         cursor = db.cursor()
@@ -227,7 +225,7 @@ def register(data: RegisterRequest):
                 detail="Username or email is already registered."
             )
 
-        print(f"Registration error: {error}")
+        print(f"Registration error: {error}", flush=True)
 
         raise HTTPException(
             status_code=500,
@@ -492,6 +490,9 @@ def update_profile(
                     detail="Enter a valid email address."
                 )
 
+            if email:
+                email = email.lower()
+
         if "full_name" in updates:
 
             full_name = (
@@ -544,7 +545,7 @@ def update_profile(
                 detail="Username or email is already registered."
             )
 
-        print(f"Profile update error: {error}")
+        print(f"Profile update error: {error}", flush=True)
 
         raise HTTPException(
             status_code=500,
@@ -767,7 +768,7 @@ def update_settings(
         if db:
             db.rollback()
 
-        print(f"Settings update error: {error}")
+        print(f"Settings update error: {error}", flush=True)
 
         raise HTTPException(
             status_code=500,
@@ -886,6 +887,15 @@ def upload_and_transcribe(
         # TRANSLATION
         # --------------------------------------------------
 
+        translation_result = {
+            "translated_text": "",
+            "source_language": detected_language,
+            "target_language": target_language,
+            "translation_route": [],
+            "translation_required": False,
+            "translation_error": None
+        }
+
         if original_text:
 
             try:
@@ -898,22 +908,27 @@ def upload_and_transcribe(
 
             except (ValueError, HTTPException) as error:
 
+                error_message = str(
+                    getattr(error, "detail", error)
+                )
+
                 print(
                     f"TRANSLATION ERROR | "
-                    f"Provider: MyMemory | "
+                    f"Provider: Gemini | "
                     f"Source: {detected_language} | "
                     f"Target: {target_language} | "
-                    f"Error: {error}",
+                    f"Error: {error_message}",
                     flush=True
                 )
 
                 translation_result = {
-                "translated_text": "",
-                "source_language": detected_language,
-                "target_language": target_language,
-                "translation_route": [],
-                "translation_required": False
-            }
+                    "translated_text": "",
+                    "source_language": detected_language,
+                    "target_language": target_language,
+                    "translation_route": [],
+                    "translation_required": True,
+                    "translation_error": error_message
+                }
 
         # --------------------------------------------------
         # SAVE SPEECH HISTORY
@@ -961,7 +976,8 @@ def upload_and_transcribe(
                 db.rollback()
 
             print(
-                f"STT history saving error: {error}"
+                f"STT history saving error: {error}",
+                flush=True
             )
 
         finally:
@@ -991,21 +1007,21 @@ def upload_and_transcribe(
 
             "transcription": original_text,
 
-            "translated_text": translation_result[
-                "translated_text"
-            ],
+            "translated_text": translation_result.get(
+                "translated_text", ""
+            ),
 
-            "target_language": translation_result[
-                "target_language"
-            ],
+            "target_language": translation_result.get(
+                "target_language", target_language
+            ),
 
-            "translation_route": translation_result[
-                "translation_route"
-            ],
+            "translation_route": translation_result.get(
+                "translation_route", []
+            ),
 
-            "translation_required": translation_result[
-                "translation_required"
-            ],
+            "translation_required": translation_result.get(
+                "translation_required", False
+            ),
 
             "translation_error": translation_result.get(
                 "translation_error"
@@ -1033,7 +1049,8 @@ def upload_and_transcribe(
     except Exception as error:
 
         print(
-            f"Speech transcription error: {error}"
+            f"Speech transcription error: {error}",
+            flush=True
         )
 
         raise HTTPException(
@@ -1148,7 +1165,7 @@ def get_speech_history(
 
     except Exception as error:
 
-        print(f"History retrieval error: {error}")
+        print(f"History retrieval error: {error}", flush=True)
 
         raise HTTPException(
             status_code=500,
