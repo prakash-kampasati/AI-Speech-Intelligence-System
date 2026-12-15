@@ -51,3 +51,11 @@ Thumbs.db
 
 # Experimental source repository
 indictrans-source-test/
+
+# Local backup and test files
+*_backup.py
+users_backup.csv
+backend/migrate_user.py
+backend/test_tts_service.py
+test_indicconformer_tamil.py
+test_koyal_kannada.py
