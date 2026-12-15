@@ -137,26 +137,7 @@ The application follows a frontend-backend architecture with separate speech-pro
                    v
               TiDB Cloud
               MySQL Database
-```
 
-## Application Screenshots
-
-Add screenshots of your actual deployed application in the `screenshots` folder.
-
-| Module | Screenshot |
-|---|---|
-| Login | `screenshots/login.png` |
-| Dashboard | `screenshots/dashboard.png` |
-| Speech-to-Text | `screenshots/stt.png` |
-| Text-to-Speech | `screenshots/tts.png` |
-| My History | `screenshots/history.png` |
-| My Profile | `screenshots/profile.png` |
-
-Example Markdown for displaying screenshots:
-
-```markdown
-![Dashboard](screenshots/dashboard.png)
-```
 
 ## Project Structure
 
