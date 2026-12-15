@@ -17,7 +17,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from database import get_db_connection
+from dotenv import load_dotenv
+from pathlib import Path
 
+load_dotenv(Path(__file__).resolve().parent / ".env")
 from auth import (
     create_access_token,
     get_current_user,
@@ -930,6 +933,7 @@ def upload_and_transcribe(
                     "translation_error": error_message
                 }
 
+
         # --------------------------------------------------
         # SAVE SPEECH HISTORY
         # --------------------------------------------------
@@ -942,6 +946,11 @@ def upload_and_transcribe(
             db = get_db_connection()
             cursor = db.cursor()
 
+            audio_filename = Path(
+                audio_file.filename or "audio"
+            ).name
+
+            # Save Speech-to-Text activity
             cursor.execute(
                 """
                 INSERT INTO speech_history (
@@ -962,11 +971,40 @@ def upload_and_transcribe(
                     translation_result["translated_text"],
                     detected_language,
                     target_language,
-                    Path(
-                        audio_file.filename or "audio"
-                    ).name
+                    audio_filename
                 )
             )
+
+            # Save a separate Translation activity
+            translated_text = (
+                translation_result.get("translated_text") or ""
+            ).strip()
+
+            if translated_text:
+
+                cursor.execute(
+                    """
+                    INSERT INTO speech_history (
+                        user_id,
+                        activity_type,
+                        input_text,
+                        output_text,
+                        source_language,
+                        target_language,
+                        audio_filename
+                    )
+                    VALUES (%s, %s, %s, %s, %s, %s, %s)
+                    """,
+                    (
+                        current_user["id"],
+                        "TRANSLATION",
+                        original_text,
+                        translated_text,
+                        detected_language,
+                        target_language,
+                        audio_filename
+                    )
+                )
 
             db.commit()
 
@@ -987,6 +1025,7 @@ def upload_and_transcribe(
 
             if db and db.is_connected():
                 db.close()
+
 
         # --------------------------------------------------
         # RESPONSE
